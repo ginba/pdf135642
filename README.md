@@ -62,6 +62,16 @@
 
 Apple 晶片（M1 以上）、macOS 14.4 以上可以用打包好的 `PDF135642.app`，不必安裝任何東西。這個倉庫裡沒有放打包好的程式，詳細步驟見 [安裝說明.txt](安裝說明.txt)。
 
+### 一鍵安裝與執行（macOS / Windows）
+
+1. 安裝 Python 3.11 以上：到 [python.org](https://www.python.org/downloads/) 下載安裝。Windows 安裝時請勾選「Add python.exe to PATH」。
+2. 下載本倉庫（見下方「下載後打不開」）。
+3. 雙擊：
+   - macOS：`安裝與執行_Mac.command`
+   - Windows：`安裝與執行_Windows.bat`
+
+第一次執行會在資料夾裡建立 `.venv` 並下載套件，需要網路，請稍候。以後雙擊就直接打開程式。macOS 使用期間請不要關閉終端機視窗。
+
 ### 用 uv 執行（macOS / Windows）
 
 1. 安裝 [uv](https://docs.astral.sh/uv/)：
@@ -92,6 +102,25 @@ python pdf135642.py
 ```
 
 macOS 上請把 `python` 換成 `python3`。
+
+### 下載後打不開
+
+從網路下載的檔案，系統會加上「來自網路」的標記，第一次打開時可能被擋下來。這跟檔案內容無關，是因為程式沒有向 Apple 或 Microsoft 付費認證。
+
+用 `git clone` 下載的檔案不會有這個標記；在 GitHub 網頁按 **Code → Download ZIP** 下載的才會。
+
+**macOS**：雙擊後說「無法驗證開發者」時，選一個方法：
+
+- 先按「完成」，到「系統設定 → 隱私權與安全性」，往下找到被擋的檔案，按「強制打開」。每個檔案只要做一次。
+- 或在終端機一次清掉整個資料夾的標記（路徑換成實際解壓縮的資料夾）：
+  ```bash
+  xattr -dr com.apple.quarantine ~/Downloads/pdf135642-main
+  ```
+
+**Windows**：
+
+- 解壓縮前，在 ZIP 檔上按右鍵 →「內容」，勾選「解除封鎖」再按「確定」，解出來的檔案就不會被擋。
+- 如果已經解壓縮，雙擊時出現「Windows 已保護您的電腦」，按「其他資訊」→「仍要執行」。
 
 ## 使用方法
 

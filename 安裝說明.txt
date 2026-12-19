@@ -9,7 +9,7 @@ PDF 拼版 135642　安裝與使用說明
 ★ 最簡單的方法：獨立程式（不用安裝）
 ------------------------------------
 適用於 Apple 晶片（M1 或更新）的 Mac，macOS 14.4 或以上。
-Intel Mac 和 Windows 請改用下面第一到第四部分的方法。
+Intel Mac 和 Windows 請改用下面的「一鍵安裝與執行」。
 
 1. 解開 PDF135642_macOS.zip，把 PDF135642.app 拖到「應用程式」資料夾
 2. 雙擊 PDF135642.app
@@ -22,6 +22,19 @@ Intel Mac 和 Windows 請改用下面第一到第四部分的方法。
 4. 如果詢問是否允許取用「桌面」「文件」或「下載項目」，請按「允許」
 
 使用方法見第五部分。
+
+
+★ 一鍵安裝與執行（macOS / Windows）
+------------------------------------
+1. 安裝 Python 3.11 以上：到 https://www.python.org/downloads/ 下載安裝。
+   Windows 安裝時請勾選「Add python.exe to PATH」。
+2. 雙擊：
+   macOS：  安裝與執行_Mac.command
+   Windows：安裝與執行_Windows.bat
+3. 第一次執行會下載所需套件，需要網路，請稍候；以後雙擊就直接打開程式。
+   macOS 使用期間請不要關閉終端機視窗。
+
+如果雙擊後被系統擋下來，見第八部分。
 
 
 一、系統需求
@@ -38,7 +51,9 @@ Intel Mac 和 Windows 請改用下面第一到第四部分的方法。
   pdf135642.py        主程式
   pyproject.toml      套件設定
   uv.lock             套件版本記錄
-  requirements.txt    套件清單（只有用 pip 安裝時才需要）
+  requirements.txt    套件清單（一鍵安裝和 pip 安裝時需要）
+  安裝與執行_Mac.command      macOS 一鍵安裝與執行
+  安裝與執行_Windows.bat      Windows 一鍵安裝與執行
   安裝說明.txt         本說明
 
 
@@ -120,3 +135,22 @@ Intel Mac 和 Windows 請改用下面第一到第四部分的方法。
    python pdf135642.py
 
 macOS 上請把 python 換成 python3。
+
+
+八、下載後打不開
+----------------
+從網路下載的檔案，系統會加上「來自網路」的標記，第一次打開時可能被擋。
+這跟檔案內容無關，是因為程式沒有向 Apple 或 Microsoft 付費認證。
+用 git clone 下載的不會被擋；從 GitHub 網頁下載 ZIP 的才會。
+
+macOS：說「無法驗證開發者」時，選一個方法：
+  - 先按「完成」，到「系統設定」→「隱私權與安全性」，往下找到
+    被擋的檔案，按「強制打開」。每個檔案只要做一次。
+  - 或在終端機輸入下面一行，一次清掉整個資料夾的標記
+    （把路徑換成實際的資料夾，也可以把資料夾拖進終端機視窗）：
+    xattr -dr com.apple.quarantine ~/Downloads/pdf135642-main
+
+Windows：
+  - 解壓縮前，在 ZIP 檔上按右鍵 →「內容」，勾選「解除封鎖」，按「確定」。
+  - 已經解壓縮的話，出現「Windows 已保護您的電腦」時，
+    按「其他資訊」→「仍要執行」。

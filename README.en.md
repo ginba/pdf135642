@@ -62,6 +62,16 @@ Use this to turn a printed (or scanned) 3-in-1 file back into one strip per page
 
 On Apple silicon Macs (M1 or later) with macOS 14.4 or later, the packaged `PDF135642.app` runs without installing anything. The packaged app is not stored in this repository; see [安裝說明.txt](安裝說明.txt) (Chinese) for details.
 
+### One-click install and run (macOS / Windows)
+
+1. Install Python 3.11 or later from [python.org](https://www.python.org/downloads/). On Windows, tick "Add python.exe to PATH" during installation.
+2. Download this repository (see "If it won't open after downloading" below).
+3. Double-click:
+   - macOS: `安裝與執行_Mac.command`
+   - Windows: `安裝與執行_Windows.bat`
+
+The first run creates `.venv` in the folder and downloads the packages, so it needs an internet connection and takes a while. After that, double-clicking opens the program straight away. On macOS, keep the Terminal window open while you use the program.
+
 ### Run with uv (macOS / Windows)
 
 1. Install [uv](https://docs.astral.sh/uv/):
@@ -92,6 +102,25 @@ python pdf135642.py
 ```
 
 On macOS, use `python3` instead of `python`.
+
+### If it won't open after downloading
+
+Files downloaded from the internet are marked as such by the system and may be blocked the first time you open them. This has nothing to do with what the files contain; it happens because the program is not signed and notarised by Apple or Microsoft.
+
+Files downloaded with `git clone` are not marked; files from **Code → Download ZIP** on the GitHub page are.
+
+**macOS**: if it says the developer cannot be verified, either:
+
+- Click Done, open System Settings → Privacy & Security, scroll down to the blocked file and click Open Anyway. You only need to do this once per file.
+- Or clear the mark from the whole folder in Terminal (replace the path with the folder you extracted):
+  ```bash
+  xattr -dr com.apple.quarantine ~/Downloads/pdf135642-main
+  ```
+
+**Windows**:
+
+- Before extracting, right-click the ZIP file → Properties, tick Unblock and click OK; the extracted files will not be blocked.
+- If you have already extracted it and see "Windows protected your PC", click More info → Run anyway.
 
 ## Usage
 
