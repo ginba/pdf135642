@@ -92,7 +92,7 @@
    ```bash
    uv run pdf135642.py
    ```
-   第一次執行會自動下載 Python 和需要的套件。macOS 也可以雙擊 `執行_結合分頁_命令.command`。
+   第一次執行會自動下載 Python 和需要的套件。
 
 ### 用 pip 執行
 
