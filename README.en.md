@@ -1,8 +1,8 @@
-# Tibetan Pecha PDF Imposition Tool: Duplex Printing, No Acrobat Pro or Plugins Needed
+# Tibetan Pecha PDF Imposition Tool: Duplex Printing without Acrobat Pro
 
 [中文](README.md)
 
-Combines the pages of a Tibetan pecha (long, narrow loose-leaf text) for double-sided printing, and splits combined files back into single pages.
+Combines the pages of a Tibetan Buddhist pecha (long, narrow loose-leaf text) for double-sided printing, and splits combined files back into single pages. No need for Adobe Acrobat Pro or an imposition plug-in. Works on Mac and Windows. (Program name: pdf135642)
 
 Each page of a pecha is a long horizontal strip. This program reorders a PDF of strip pages in groups of six and stacks every three pages top to bottom on one landscape A3, B4 or A4 sheet. After printing double-sided and cutting along the crop marks, each strip carries two consecutive pages on its front and back.
 
