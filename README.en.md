@@ -2,11 +2,20 @@
 
 [中文](README.md)
 
-Combines the pages of a Tibetan pecha (long, narrow loose-leaf text) for double-sided printing.
+Combines the pages of a Tibetan pecha (long, narrow loose-leaf text) for double-sided printing, and splits combined files back into single pages.
 
 Each page of a pecha is a long horizontal strip. This program reorders a PDF of strip pages in groups of six and stacks every three pages top to bottom on one landscape A3, B4 or A4 sheet. After printing double-sided and cutting along the crop marks, each strip carries two consecutive pages on its front and back.
 
-## Features
+The window has four tabs:
+
+| Tab | What it does | Order options |
+|-----|--------------|---------------|
+| 三合一 (3 in 1) | Combines three pages on each sheet | `135642`, `123456` |
+| 一分三 (1 into 3) | Splits a 3-in-1 file back into single pages | `135642`, `123456` |
+| 二合一 (2 in 1) | Combines two pages on each sheet | `1342`, `1234` |
+| 一分二 (1 into 2) | Splits a 2-in-1 file back into single pages | `1342`, `1234` |
+
+## 3 in 1
 
 - **Two page orders**
   - `135642`: for double-sided printing. The front of the sheet holds pages 1, 3, 5 from top to bottom and the back holds pages 6, 4, 2. Printed double-sided with long-edge flip, the strips come out as 1/2, 3/4 and 5/6.
@@ -24,6 +33,28 @@ Each page of a pecha is a long horizontal strip. This program reorders a PDF of 
 - Blank pages are added at the end when the page count is not a multiple of six.
 - Pages are scaled proportionally and centred, so nothing is cropped. Annotations and form fields are kept.
 - The original file is never modified.
+
+## 1 into 3
+
+Use this to turn a printed (or scanned) 3-in-1 file back into one strip per page.
+
+- Each page is turned to landscape (portrait pages are rotated 90° clockwise), then cut at one third and two thirds of its height.
+- With `135642`, every six strips are reordered as 1, 6, 2, 5, 3, 4, which restores the original order 1, 2, 3, 4, 5, 6.
+- With `123456`, the strips keep their order.
+- **Blank pages**: all pages are kept by default. Tick 刪除最後的空白頁 (remove trailing blank pages) to drop the run of completely white pages at the end, such as the padding added when combining. Only completely white pages are recognised: the background tone or specks of a scan count as content, so those pages are kept; a blank page that was in the original document is removed too.
+
+## 2 in 1
+
+- Paper sizes: A3, B4, A4 (default A4), landscape.
+- `1342`: in groups of four, the front of the sheet holds pages 1 and 3 from top to bottom and the back holds pages 4 and 2. Printed double-sided with long-edge flip, the two halves come out as 1/2 and 3/4.
+- `1234`: keeps the original order, two pages per sheet.
+- Each page is scaled proportionally into the top or bottom half. The front has crop marks at the middle, and blank pages are added when the last group has fewer than four pages.
+
+## 1 into 2
+
+- Each page is turned to landscape and cut horizontally into a top and a bottom page.
+- With `1342`, every four pages are reordered as 1, 4, 2, 3, which restores the original order 1, 2, 3, 4.
+- **Blank pages**: as in 1 into 3, kept by default, with an option to remove trailing blank pages.
 
 ## Installing and running
 
@@ -66,16 +97,27 @@ On macOS, use `python3` instead of `python`.
 
 The interface is in Chinese:
 
-1. **待處理** (input): choose a PDF or a folder, or drag one into the window.
-2. **尺寸** (size): choose A3, B4 or A4.
-3. **順序** (order): choose `135642` (for double-sided printing and cutting) or `123456` (original order).
-4. Click **開始** (Start).
+1. Choose a tab.
+2. **待處理** (input): choose a PDF or a folder, or drag one into the window.
+3. **尺寸** (size, combining tabs only): choose A3, B4 or A4.
+4. **順序** (order): choose the page order.
+5. **空白頁** (blank pages, splitting tabs only): whether to remove trailing blank pages; off by default.
+6. Click **開始** (Start).
 
-The result is saved next to the original; for example `001.pdf` produces `001_A3_135642.pdf`. An existing file with the same name is overwritten. When processing a folder, files this program produced earlier are skipped.
+The result is saved next to the original, and an existing file with the same name is overwritten:
+
+| Tab | Example |
+|-----|---------|
+| 3 in 1 | `001.pdf` → `001_A3_135642.pdf` |
+| 1 into 3 | `001_A3_135642.pdf` → `001_A3_135642_split3_135642.pdf` |
+| 2 in 1 | `001.pdf` → `001_A4_1342.pdf` |
+| 1 into 2 | `001_A4_1342.pdf` → `001_A4_1342_split2_1342.pdf` |
+
+When processing a folder, files the same tab produced earlier are skipped.
 
 ### Double-sided printing
 
-When printing a `135642` result:
+When printing a `135642` or `1342` result:
 
 - Choose **double-sided, flip on long edge**
 - Choose **actual size (100%)**, not fit to page
