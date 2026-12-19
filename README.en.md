@@ -58,15 +58,21 @@ Use this to turn a printed (or scanned) 3-in-1 file back into one strip per page
 
 ## Installing and running
 
-### One-click install and run (macOS / Windows)
+### Install and run files (macOS / Windows)
+
+Installing and running are two separate files: install once, then open the program with the run file each time. The run file never installs or downloads anything.
+
+| | Install (once) | Run (each time) |
+|---|---|---|
+| macOS | `安裝_Mac.command` | `執行_Mac.command` |
+| Windows | `安裝_Windows.bat` | `執行_Windows.bat` |
 
 1. Install Python 3.11 or later from [python.org](https://www.python.org/downloads/). On Windows, tick "Add python.exe to PATH" during installation.
 2. Download this repository (see "If it won't open after downloading" below).
-3. Double-click:
-   - macOS: `安裝與執行_Mac.command`
-   - Windows: `安裝與執行_Windows.bat`
+3. Double-click the install file (安裝 = install). It creates `.venv` in the folder and downloads the packages, so it needs an internet connection and takes a few minutes. If everything is already installed, it just says so and installs nothing.
+4. Double-click the run file (執行 = run) to open the program. If nothing is installed yet, it only reminds you to install first. On macOS, keep the Terminal window open while you use the program.
 
-The first run creates `.venv` in the folder and downloads the packages, so it needs an internet connection and takes a while. After that, double-clicking opens the program straight away. On macOS, keep the Terminal window open while you use the program.
+To reinstall, delete the `.venv` folder and double-click the install file again.
 
 ### Run with uv (macOS / Windows)
 

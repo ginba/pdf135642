@@ -6,16 +6,23 @@ PDF 拼版 135642　安裝與使用說明
 也能把合併過的文件分回單頁，並恢復原本頁序。
 
 
-★ 最簡單的方法：一鍵安裝與執行（macOS / Windows）
+★ 最簡單的方法：安裝與執行檔（macOS / Windows）
 ------------------------------------------------
+安裝和執行分成兩個檔案：
+
+           安裝（只做一次）        執行（每次使用）
+  macOS：  安裝_Mac.command        執行_Mac.command
+  Windows：安裝_Windows.bat        執行_Windows.bat
+
 1. 安裝 Python 3.11 以上：到 https://www.python.org/downloads/ 下載安裝。
    Windows 安裝時請勾選「Add python.exe to PATH」。
-2. 雙擊：
-   macOS：  安裝與執行_Mac.command
-   Windows：安裝與執行_Windows.bat
-3. 第一次執行會下載所需套件，需要網路，請稍候；以後雙擊就直接打開程式。
+2. 雙擊「安裝」檔。會下載所需套件，需要網路，要等幾分鐘。
+   已經裝好的話，只會告訴你已經裝好，不會重複安裝。
+3. 雙擊「執行」檔打開程式。執行檔不會安裝或下載任何東西；
+   還沒安裝的話，只會提醒你先安裝。
    macOS 使用期間請不要關閉終端機視窗。
 
+想重新安裝時，刪掉資料夾裡的 .venv，再雙擊「安裝」檔。
 如果雙擊後被系統擋下來，見第八部分。
 使用方法見第五部分。
 
@@ -34,9 +41,11 @@ PDF 拼版 135642　安裝與使用說明
   pdf135642.py        主程式
   pyproject.toml      套件設定
   uv.lock             套件版本記錄
-  requirements.txt    套件清單（一鍵安裝和 pip 安裝時需要）
-  安裝與執行_Mac.command      macOS 一鍵安裝與執行
-  安裝與執行_Windows.bat      Windows 一鍵安裝與執行
+  requirements.txt    套件清單（用安裝檔或 pip 安裝時需要）
+  安裝_Mac.command      macOS 安裝
+  執行_Mac.command      macOS 執行
+  安裝_Windows.bat      Windows 安裝
+  執行_Windows.bat      Windows 執行
   安裝說明.txt         本說明
 
 

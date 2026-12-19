@@ -58,15 +58,21 @@
 
 ## 安裝與執行
 
-### 一鍵安裝與執行（macOS / Windows）
+### 安裝與執行檔（macOS / Windows）
+
+安裝和執行分成兩個檔案：安裝只要做一次，之後每次用「執行」打開程式，不會再安裝或下載任何東西。
+
+| | 安裝（只做一次） | 執行（每次使用） |
+|---|---|---|
+| macOS | `安裝_Mac.command` | `執行_Mac.command` |
+| Windows | `安裝_Windows.bat` | `執行_Windows.bat` |
 
 1. 安裝 Python 3.11 以上：到 [python.org](https://www.python.org/downloads/) 下載安裝。Windows 安裝時請勾選「Add python.exe to PATH」。
 2. 下載本倉庫（見下方「下載後打不開」）。
-3. 雙擊：
-   - macOS：`安裝與執行_Mac.command`
-   - Windows：`安裝與執行_Windows.bat`
+3. 雙擊「安裝」檔。它會在資料夾裡建立 `.venv` 並下載所需套件，需要網路，要等幾分鐘。已經裝好的話，它只會告訴你已經裝好，不會重複安裝。
+4. 雙擊「執行」檔打開程式。還沒安裝的話，它只會提醒你先安裝，不會自己安裝。macOS 使用期間請不要關閉終端機視窗。
 
-第一次執行會在資料夾裡建立 `.venv` 並下載套件，需要網路，請稍候。以後雙擊就直接打開程式。macOS 使用期間請不要關閉終端機視窗。
+想重新安裝時，刪掉資料夾裡的 `.venv`，再雙擊「安裝」檔。
 
 ### 用 uv 執行（macOS / Windows）
 
