@@ -58,10 +58,6 @@ Use this to turn a printed (or scanned) 3-in-1 file back into one strip per page
 
 ## Installing and running
 
-### macOS standalone app
-
-On Apple silicon Macs (M1 or later) with macOS 14.4 or later, the packaged `PDF135642.app` runs without installing anything. The packaged app is not stored in this repository; see [安裝說明.txt](安裝說明.txt) (Chinese) for details.
-
 ### One-click install and run (macOS / Windows)
 
 1. Install Python 3.11 or later from [python.org](https://www.python.org/downloads/). On Windows, tick "Add python.exe to PATH" during installation.

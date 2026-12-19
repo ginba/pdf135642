@@ -58,10 +58,6 @@
 
 ## 安裝與執行
 
-### macOS 獨立程式
-
-Apple 晶片（M1 以上）、macOS 14.4 以上可以用打包好的 `PDF135642.app`，不必安裝任何東西。這個倉庫裡沒有放打包好的程式，詳細步驟見 [安裝說明.txt](安裝說明.txt)。
-
 ### 一鍵安裝與執行（macOS / Windows）
 
 1. 安裝 Python 3.11 以上：到 [python.org](https://www.python.org/downloads/) 下載安裝。Windows 安裝時請勾選「Add python.exe to PATH」。
