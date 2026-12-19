@@ -1,4 +1,4 @@
-# PDF 拼版 135642
+# 藏傳佛教長條法本（དཔེ་ཆ）PDF 拼版工具：免 Acrobat 專業版，影印機雙面列印
 
 [English](README.en.md)
 

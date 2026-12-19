@@ -1,4 +1,4 @@
-# PDF Imposition 135642
+# Tibetan Pecha PDF Imposition Tool: Duplex Printing, No Acrobat Pro or Plugins Needed
 
 [中文](README.md)
 
