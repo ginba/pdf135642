@@ -1,0 +1,17 @@
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+
+# 打包產物（檔案太大，不放進版本控制）
+*.app/
+*.zip
+build/
+dist/
+*.spec
+
+# 測試用 PDF
+*.pdf
+
+# macOS
+.DS_Store

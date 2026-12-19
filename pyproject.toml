@@ -1,0 +1,9 @@
+[project]
+name = "pdf135642"
+version = "0.1.0"
+description = "藏文長條頁 PDF 拼版工具"
+requires-python = ">=3.11"
+dependencies = ["pymupdf>=1.24", "pyqt6>=6.6"]
+
+[tool.uv]
+package = false
