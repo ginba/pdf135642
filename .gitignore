@@ -15,3 +15,6 @@ dist/
 
 # macOS
 .DS_Store
+
+# 個人用的執行檔，不放進版本控制
+執行_結合分頁_命令.command

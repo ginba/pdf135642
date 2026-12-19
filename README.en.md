@@ -92,7 +92,7 @@ To reinstall, delete the `.venv` folder and double-click the install file again.
    ```bash
    uv run pdf135642.py
    ```
-   The first run downloads Python and the required packages. On macOS you can also double-click `執行_結合分頁_命令.command`.
+   The first run downloads Python and the required packages.
 
 ### Run with pip
 
