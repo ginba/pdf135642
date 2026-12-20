@@ -15,6 +15,8 @@ The window has four tabs:
 | 二合一 (2 in 1) | Combines two pages on each sheet | `1342`, `1234` |
 | 一分二 (1 into 2) | Splits a 2-in-1 file back into single pages | `1342`, `1234` |
 
+**Interface language**: the menu at the top right of the window switches between 中文 (Chinese), English and བོད་ཡིག (Tibetan), and the program remembers your choice. On first launch it uses Chinese on a Chinese system and English otherwise. The Tibetan translation is a draft; corrections are welcome. All translations are in the `TEXTS` table near the top of `pdf135642.py`.
+
 ## 3 in 1
 
 - **Two page orders**

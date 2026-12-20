@@ -16,9 +16,10 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import pymupdf
-from PyQt6.QtCore import Qt, QThread, pyqtSignal
+from PyQt6.QtCore import QLocale, QSettings, Qt, QThread, pyqtSignal
+from PyQt6.QtGui import QFont
 from PyQt6.QtWidgets import (
-    QApplication, QButtonGroup, QCheckBox, QFileDialog, QGridLayout, QHBoxLayout, QLabel,
+    QApplication, QButtonGroup, QCheckBox, QComboBox, QFileDialog, QGridLayout, QHBoxLayout, QLabel,
     QLineEdit, QMessageBox, QProgressBar, QPushButton, QRadioButton,
     QSizePolicy, QTabWidget, QVBoxLayout, QWidget,
 )
@@ -30,6 +31,120 @@ PAPERS = {"A3": (420, 297), "B4": (364, 257), "A4": (297, 210)}
 
 MARK_LENGTH = 10 * MM  # 裁切記號長 1 公分
 MARK_WIDTH = 1         # 裁切記號粗 1 磅
+
+
+# ── 介面文字 ──────────────────────────────────────────────
+# 程式裡用中文原句當作代號，這裡列出英文和藏文的對應。
+# 要修改翻譯，只要改這張表；{name} 這類大括號是會被換掉的內容，請保留。
+# 藏文是初稿，請熟悉藏文的人校對。
+LANGUAGES = {"zh": "中文", "en": "English", "bo": "བོད་ཡིག"}  # 選單上用各自的文字
+
+TEXTS = {
+    "PDF 拼版 135642": {
+        "en": "Pecha PDF Imposition 135642",
+        "bo": "དཔེ་ཆའི་ PDF སྒྲིག་ཆས། 135642",
+    },
+    # 標籤
+    "三合一": {"en": "3 in 1", "bo": "གསུམ་གཅིག་ཏུ་སྒྲིལ།"},
+    "一分三": {"en": "1 into 3", "bo": "གཅིག་གསུམ་དུ་འབྱེད།"},
+    "二合一": {"en": "2 in 1", "bo": "གཉིས་གཅིག་ཏུ་སྒྲིལ།"},
+    "一分二": {"en": "1 into 2", "bo": "གཅིག་གཉིས་སུ་འབྱེད།"},
+    # 左邊的欄位名稱
+    "待處理": {"en": "Input", "bo": "ཡིག་ཆ།"},
+    "尺寸": {"en": "Size", "bo": "ཤོག་ཚད།"},
+    "順序": {"en": "Order", "bo": "གོ་རིམ།"},
+    "空白頁": {"en": "Blank pages", "bo": "ཤོག་ངོས་སྟོང་པ།"},
+    "進度": {"en": "Progress", "bo": "ཡར་ཐོན།"},
+    # 按鈕與選項
+    "文檔…": {"en": "File…", "bo": "ཡིག་ཆ…"},
+    "資料夾…": {"en": "Folder…", "bo": "ཡིག་སྣོད…"},
+    "開始": {"en": "Start", "bo": "འགོ་འཛུགས།"},
+    "關閉": {"en": "Close", "bo": "སྒོ་རྒྱག"},
+    "刪除最後的空白頁": {
+        "en": "Delete blank pages at the end",
+        "bo": "མཇུག་གི་ཤོག་ངོས་སྟོང་པ་སུབ།",
+    },
+    "選擇 PDF 或資料夾，也可以直接拖進視窗": {
+        "en": "Choose a PDF or a folder, or drag it into the window",
+        "bo": "PDF ཡང་ན་ཡིག་སྣོད་གདམ་པ། ཡང་ན་སྒེའུ་ཁུང་ནང་དུ་འདྲུད།",
+    },
+    "選擇 PDF": {"en": "Choose a PDF", "bo": "PDF གདམ་པ།"},
+    "選擇資料夾": {"en": "Choose a folder", "bo": "ཡིག་སྣོད་གདམ་པ།"},
+    # 狀態與訊息
+    "請選擇文檔或資料夾": {
+        "en": "Choose a file or a folder",
+        "bo": "ཡིག་ཆ་ཡང་ན་ཡིག་སྣོད་གདམ་རོགས།",
+    },
+    "找不到文檔或資料夾，請重新選擇": {
+        "en": "File or folder not found. Please choose again.",
+        "bo": "ཡིག་ཆ་ཡང་ན་ཡིག་སྣོད་རྙེད་མ་སོང་། ཡང་བསྐྱར་གདམ་རོགས།",
+    },
+    "無法讀取資料夾：{error}": {
+        "en": "Cannot read the folder: {error}",
+        "bo": "ཡིག་སྣོད་ཀློག་མ་ཐུབ། {error}",
+    },
+    "沒有可處理的 PDF": {"en": "No PDF to process", "bo": "བཟོ་རྒྱུའི་ PDF མེད།"},
+    "已中止": {"en": "Stopped", "bo": "མཚམས་བཞག་ཟིན།"},
+    "完成：{name}": {"en": "Done: {name}", "bo": "ལེགས་གྲུབ། {name}"},
+    "完成 {count} 個": {"en": "Done: {count}", "bo": "ལེགས་གྲུབ། {count}"},
+    "完成 {done} 個，失敗 {failed} 個": {
+        "en": "Done: {done}, failed: {failed}",
+        "bo": "ལེགས་གྲུབ། {done} མ་འགྲུབ། {failed}",
+    },
+    "部分文檔未能處理": {
+        "en": "Some files could not be processed",
+        "bo": "ཡིག་ཆ་ཁ་ཤས་བཟོ་མ་ཐུབ།",
+    },
+    "文件有密碼保護，無法處理": {
+        "en": "The file is password-protected",
+        "bo": "ཡིག་ཆ་འདིར་གསང་གྲངས་ཡོད་པས་བཟོ་མི་ཐུབ།",
+    },
+    "文件沒有頁面": {"en": "The file has no pages", "bo": "ཡིག་ཆ་འདིར་ཤོག་ངོས་མེད།"},
+    "文件沒有內容": {"en": "The file has no content", "bo": "ཡིག་ཆ་འདིར་ནང་དོན་མེད།"},
+}
+
+lang = "zh"  # 目前的介面語言，由 set_language 設定
+
+# 藏文字型與放大倍數。Windows 內建的 Microsoft Himalaya 字很小，要放大較多。
+if sys.platform == "win32":
+    TIBETAN_FONT = ("Microsoft Himalaya", 1.6)
+elif sys.platform == "darwin":
+    TIBETAN_FONT = ("Kailasa", 1.2)
+else:
+    TIBETAN_FONT = ("Noto Serif Tibetan", 1.2)
+
+
+def settings():
+    return QSettings("pdf135642", "pdf135642")
+
+
+def saved_language():
+    """上次選的語言；第一次打開時看系統語言，中文系統用中文，其他用英文。"""
+    code = settings().value("language", "")
+    if code in LANGUAGES:
+        return code
+    system = QLocale.system().name()
+    return "zh" if system.startswith("zh") else "bo" if system.startswith("bo") else "en"
+
+
+def set_language(code, default_font):
+    """切換介面語言；藏文時換成藏文字型並放大。"""
+    global lang
+    lang = code
+    font = QFont(default_font)
+    if code == "bo":
+        family, scale = TIBETAN_FONT
+        # 拉丁字母和數字仍用原本的字型，藏文字才用藏文字型
+        font.setFamilies([default_font.family(), family])
+        font.setPointSizeF(default_font.pointSizeF() * scale)
+    QApplication.setFont(font)
+
+
+def tr(text, **values):
+    """把中文原句換成目前語言的文字，再填入大括號裡的內容。"""
+    if lang != "zh":
+        text = TEXTS.get(text, {}).get(lang, text)
+    return text.format(**values) if values else text
 
 
 @dataclass(frozen=True)
@@ -170,7 +285,7 @@ def split(src, out, mode, order, progress, trim_blank=False):
                 break
             seq.pop()
         if not seq:
-            raise ValueError("文件沒有內容")
+            raise ValueError(tr("文件沒有內容"))
 
         total = done + len(seq)
         for k in seq:
@@ -189,9 +304,9 @@ def process(src_path, dst_path, mode, order, paper="", trim_blank=False,
     tmp_path = None
     with pymupdf.open(src_path) as src, pymupdf.open() as out:
         if src.needs_pass:
-            raise ValueError("文件有密碼保護，無法處理")
+            raise ValueError(tr("文件有密碼保護，無法處理"))
         if not len(src):
-            raise ValueError("文件沒有頁面")
+            raise ValueError(tr("文件沒有頁面"))
         if any(next(p.annots(), None) or next(p.widgets(), None) for p in src):
             src.bake()  # 把註解、表單內容固定到頁面上，否則拼版時會遺失
 
@@ -266,11 +381,10 @@ class Panel(QWidget):
         self.mode = mode
 
         self.path_edit = QLineEdit()
-        self.path_edit.setPlaceholderText("選擇 PDF 或資料夾，也可以直接拖進視窗")
         self.path_edit.setAcceptDrops(False)  # 交給視窗處理拖放
-        self.file_btn = QPushButton("文檔…")
+        self.file_btn = QPushButton()
         self.file_btn.clicked.connect(self.choose_file)
-        self.dir_btn = QPushButton("資料夾…")
+        self.dir_btn = QPushButton()
         self.dir_btn.clicked.connect(self.choose_dir)
         path_row = QHBoxLayout()
         path_row.addWidget(self.path_edit, 1)
@@ -286,7 +400,7 @@ class Panel(QWidget):
         rows.append(("順序", order_row))
         self.trim_box = None
         if mode.split:
-            self.trim_box = QCheckBox("刪除最後的空白頁")  # 預設不刪
+            self.trim_box = QCheckBox()  # 預設不刪
             blank_row = QHBoxLayout()
             blank_row.addWidget(self.trim_box)
             blank_row.addStretch()
@@ -294,7 +408,8 @@ class Panel(QWidget):
 
         self.bar = QProgressBar()
         self.bar.setRange(0, 100)
-        self.status = QLabel("請選擇文檔或資料夾")
+        self.status = QLabel()
+        self.message = ("請選擇文檔或資料夾", {})  # 狀態列的原句，切換語言時重新翻譯
         self.status.setWordWrap(True)
         self.status.setMinimumHeight(40)
         self.status.setAlignment(Qt.AlignmentFlag.AlignTop)
@@ -307,11 +422,32 @@ class Panel(QWidget):
         grid.setContentsMargins(16, 16, 16, 16)
         grid.setHorizontalSpacing(14)
         grid.setVerticalSpacing(16)
+        self.row_labels = []
         for r, (text, row) in enumerate(rows):
-            grid.addWidget(QLabel(text), r, 0)
+            label = QLabel()
+            self.row_labels.append((label, text))
+            grid.addWidget(label, r, 0)
             grid.addLayout(row, r, 1)
         grid.setColumnStretch(1, 1)
         grid.setRowStretch(len(rows), 1)
+        self.retranslate()
+
+    def retranslate(self):
+        """按目前的語言重新設定這一頁的文字。"""
+        self.path_edit.setPlaceholderText(tr("選擇 PDF 或資料夾，也可以直接拖進視窗"))
+        self.file_btn.setText(tr("文檔…"))
+        self.dir_btn.setText(tr("資料夾…"))
+        if self.trim_box:
+            self.trim_box.setText(tr("刪除最後的空白頁"))
+        for label, text in self.row_labels:
+            label.setText(tr(text))
+        if self.message:
+            self.status.setText(tr(self.message[0], **self.message[1]))
+
+    def show_message(self, text, **values):
+        """在狀態列顯示一句會跟著語言切換的話。"""
+        self.message = (text, values)
+        self.status.setText(tr(text, **values))
 
     def radio_row(self, names, default=""):
         row, group = QHBoxLayout(), QButtonGroup(self)
@@ -328,12 +464,12 @@ class Panel(QWidget):
 
     def choose_file(self):
         path, _ = QFileDialog.getOpenFileName(
-            self, "選擇 PDF", self.path_edit.text(), "PDF (*.pdf *.PDF)")
+            self, tr("選擇 PDF"), self.path_edit.text(), "PDF (*.pdf *.PDF)")
         if path:
             self.path_edit.setText(path)
 
     def choose_dir(self):
-        path = QFileDialog.getExistingDirectory(self, "選擇資料夾", self.path_edit.text())
+        path = QFileDialog.getExistingDirectory(self, tr("選擇資料夾"), self.path_edit.text())
         if path:
             self.path_edit.setText(path)
 
@@ -351,15 +487,15 @@ class Panel(QWidget):
         self.bar.setValue(0)
         text = self.path_edit.text().strip()
         if not text or not Path(text).exists():
-            self.status.setText("找不到文檔或資料夾，請重新選擇")
+            self.show_message("找不到文檔或資料夾，請重新選擇")
             return None
         try:
             files = find_pdfs(text, self.mode)
         except OSError as e:
-            self.status.setText(f"無法讀取資料夾：{e}")
+            self.show_message("無法讀取資料夾：{error}", error=e)
             return None
         if not files:
-            self.status.setText("沒有可處理的 PDF")
+            self.show_message("沒有可處理的 PDF")
             return None
         paper = self.paper_group.checkedButton().text() if self.paper_group else ""
         trim_blank = bool(self.trim_box and self.trim_box.isChecked())
@@ -368,40 +504,51 @@ class Panel(QWidget):
 
     def on_progress(self, percent, text):
         self.bar.setValue(percent)
+        self.message = None  # 進度只有檔名和數字，不必翻譯
         self.status.setText(text)
 
     def on_result(self, done, errors, cancelled):
         if cancelled:
-            self.status.setText("已中止")
+            self.show_message("已中止")
             return
         self.bar.setValue(100)
         if len(done) == 1 and not errors:
-            text = f"完成：{Path(done[0]).name}"
+            self.show_message("完成：{name}", name=Path(done[0]).name)
+        elif errors:
+            self.show_message("完成 {done} 個，失敗 {failed} 個",
+                              done=len(done), failed=len(errors))
         else:
-            text = f"完成 {len(done)} 個" + (f"，失敗 {len(errors)} 個" if errors else "")
-        self.status.setText(text)
+            self.show_message("完成 {count} 個", count=len(done))
         if errors:
-            QMessageBox.warning(self, "部分文檔未能處理", "\n".join(errors))
+            QMessageBox.warning(self, tr("部分文檔未能處理"), "\n".join(errors))
 
 
 class MainWindow(QWidget):
-    def __init__(self):
+    def __init__(self, default_font):
         super().__init__()
         self.worker = None
-        self.setWindowTitle("PDF 拼版 135642")
+        self.default_font = default_font  # 切換語言前的系統字型
         self.setAcceptDrops(True)
 
         self.tabs = QTabWidget()
         self.panels = [Panel(mode) for mode in MODES]
         for panel in self.panels:
-            self.tabs.addTab(panel, panel.mode.title)
+            self.tabs.addTab(panel, "")
+
+        # 右上角的語言選單，每個語言用自己的文字顯示
+        self.lang_box = QComboBox()
+        for code, name in LANGUAGES.items():
+            self.lang_box.addItem(name, code)
+        self.lang_box.setCurrentIndex(list(LANGUAGES).index(lang))
+        self.lang_box.currentIndexChanged.connect(self.change_language)
 
         # 右側大按鈕，作用於目前的標籤
-        self.start_btn = self.big_button("開始", "#2e7d32", "#256628")
+        self.start_btn = self.big_button("", "#2e7d32", "#256628")
         self.start_btn.clicked.connect(self.start)
-        self.close_btn = self.big_button("關閉", "#b23b3b", "#8f2f2f")
+        self.close_btn = self.big_button("", "#b23b3b", "#8f2f2f")
         self.close_btn.clicked.connect(self.close)
         right = QVBoxLayout()
+        right.addWidget(self.lang_box)
         right.addWidget(self.start_btn, 3)
         right.addWidget(self.close_btn, 2)
 
@@ -410,7 +557,22 @@ class MainWindow(QWidget):
         layout.setSpacing(14)
         layout.addWidget(self.tabs, 1)
         layout.addLayout(right)
+        self.retranslate()
         self.resize(820, 330)
+
+    def retranslate(self):
+        self.setWindowTitle(tr("PDF 拼版 135642"))
+        for i, panel in enumerate(self.panels):
+            self.tabs.setTabText(i, tr(panel.mode.title))
+            panel.retranslate()
+        self.start_btn.setText(tr("開始"))
+        self.close_btn.setText(tr("關閉"))
+
+    def change_language(self):
+        code = self.lang_box.currentData()
+        set_language(code, self.default_font)
+        settings().setValue("language", code)
+        self.retranslate()
 
     @staticmethod
     def big_button(text, color, pressed):
@@ -467,7 +629,9 @@ class MainWindow(QWidget):
 
 def main():
     app = QApplication(sys.argv)
-    window = MainWindow()
+    default_font = app.font()
+    set_language(saved_language(), default_font)
+    window = MainWindow(default_font)
     window.show()
     sys.exit(app.exec())
 
