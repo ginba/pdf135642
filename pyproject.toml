@@ -1,6 +1,6 @@
 [project]
 name = "pdf135642"
-version = "0.3.0"
+version = "0.4.0"
 description = "藏文長條法本 PDF 拼版與分頁工具"
 requires-python = ">=3.11"
 dependencies = ["pymupdf>=1.24", "pyqt6>=6.6"]
