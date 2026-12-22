@@ -71,7 +71,7 @@ Use this to turn a printed (or scanned) 3-in-1 file back into one strip per page
 
 (安裝 = install, 執行 = run)
 
-1. Download this repository and extract it (see "If it won't open after downloading" below).
+1. Download the latest `pdf135642_v…zip` from the [Releases page](https://github.com/ginba/pdf135642/releases/latest) and extract it (if the system blocks it, see "If it won't open after downloading" below).
 2. The first time: double-click the install file. It needs an internet connection and takes a few minutes; wait until it says installation is complete (安裝完成).
 3. Every time after that: **just double-click the run file** to open the program. On macOS, keep the Terminal window open while you use the program.
 
@@ -96,7 +96,7 @@ The first run downloads Python and the required packages. (You can also install 
 
 Files downloaded from the internet are marked as such by the system and may be blocked the first time you open them. This has nothing to do with what the files contain; it happens because the program is not signed and notarised by Apple or Microsoft.
 
-Files downloaded with `git clone` are not marked; files from **Code → Download ZIP** on the GitHub page are.
+Files downloaded with `git clone` are not marked; ZIP files downloaded from the GitHub page (Releases or **Code → Download ZIP**) are.
 
 **macOS**: if it says the developer cannot be verified, either:
 

@@ -73,7 +73,7 @@
 | macOS | `安裝_Mac.command` | **`執行_Mac.command`** |
 | Windows | `安裝_Windows.bat` | **`執行_Windows.bat`** |
 
-1. 下載本倉庫並解壓縮（見下方「下載後打不開」）。
+1. 到 [Releases 下載頁](https://github.com/ginba/pdf135642/releases/latest) 下載最新版的 `pdf135642_v…zip`，解壓縮（被系統擋下來時，見下方「下載後打不開」）。
 2. 第一次使用：雙擊「安裝」檔。需要網路，等幾分鐘，看到「安裝完成」就好。
 3. 之後每次使用：**直接雙擊「執行」檔**打開程式。macOS 使用期間請不要關閉終端機視窗。
 
@@ -98,7 +98,7 @@ uv run pdf135642.py
 
 從網路下載的檔案，系統會加上「來自網路」的標記，第一次打開時可能被擋下來。這跟檔案內容無關，是因為程式沒有向 Apple 或 Microsoft 付費認證。
 
-用 `git clone` 下載的檔案不會有這個標記；在 GitHub 網頁按 **Code → Download ZIP** 下載的才會。
+用 `git clone` 下載的檔案不會有這個標記；從 GitHub 網頁下載 ZIP（Releases 或 **Code → Download ZIP**）的才會。
 
 **macOS**：雙擊後說「無法驗證開發者」時，選一個方法：
 

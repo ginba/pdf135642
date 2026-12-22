@@ -1,2 +1,6 @@
 # Windows 批次檔必須用 CRLF 換行
 *.bat text eol=crlf
+
+# 打包（git archive、GitHub 的 Download ZIP）時不放進壓縮檔
+.gitattributes export-ignore
+.gitignore export-ignore
