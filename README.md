@@ -64,52 +64,35 @@
 
 ## 安裝與執行
 
-### 安裝與執行檔（macOS / Windows）
+### 推薦：雙擊兩個檔案就好（macOS / Windows）
 
-安裝和執行分成兩個檔案：安裝只要做一次，之後每次用「執行」打開程式，不會再安裝或下載任何東西。
+**不需要自己安裝 Python，也不需要打任何命令。** 安裝檔會自動準備好 Python 和所需套件，全部放在程式資料夾裡，不會影響電腦上的其他程式。
 
-| | 安裝（只做一次） | 執行（每次使用） |
+| | ① 安裝（只做一次） | ② 執行（每次使用） |
 |---|---|---|
-| macOS | `安裝_Mac.command` | `執行_Mac.command` |
-| Windows | `安裝_Windows.bat` | `執行_Windows.bat` |
+| macOS | `安裝_Mac.command` | **`執行_Mac.command`** |
+| Windows | `安裝_Windows.bat` | **`執行_Windows.bat`** |
 
-1. 安裝 Python 3.11 以上：到 [python.org](https://www.python.org/downloads/) 下載安裝。Windows 安裝時請勾選「Add python.exe to PATH」。
-2. 下載本倉庫（見下方「下載後打不開」）。
-3. 雙擊「安裝」檔。它會在資料夾裡建立 `.venv` 並下載所需套件，需要網路，要等幾分鐘。已經裝好的話，它只會告訴你已經裝好，不會重複安裝。
-4. 雙擊「執行」檔打開程式。還沒安裝的話，它只會提醒你先安裝，不會自己安裝。macOS 使用期間請不要關閉終端機視窗。
+1. 下載本倉庫並解壓縮（見下方「下載後打不開」）。
+2. 第一次使用：雙擊「安裝」檔。需要網路，等幾分鐘，看到「安裝完成」就好。
+3. 之後每次使用：**直接雙擊「執行」檔**打開程式。macOS 使用期間請不要關閉終端機視窗。
 
-想重新安裝時，刪掉資料夾裡的 `.venv`，再雙擊「安裝」檔。
+小提醒：
 
-### 用 uv 執行（macOS / Windows）
+- 安裝檔已經裝好的話，只會告訴你已經裝好，不會重複安裝；執行檔不會安裝或下載任何東西，還沒安裝的話會提醒你先安裝。
+- 想重新安裝時，刪掉資料夾裡的 `.venv`，再雙擊「安裝」檔。
+- **在中國大陸也能安裝**：連不上國外網站時，安裝檔會自動改從國內鏡像（清華、阿里雲、南京大學）下載，不用做任何設定。
+- 安裝檔背後用的是 [uv](https://docs.astral.sh/uv/)：電腦上沒有 uv 的話，會自動下載；再由 uv 下載 Python 和套件。
 
-1. 安裝 [uv](https://docs.astral.sh/uv/)：
+### 進階：用命令列執行
 
-   macOS：
-   ```bash
-   curl -LsSf https://astral.sh/uv/install.sh | sh
-   ```
-
-   Windows（PowerShell）：
-   ```powershell
-   powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-   ```
-
-2. 下載本倉庫，在資料夾裡執行：
-   ```bash
-   uv run pdf135642.py
-   ```
-   第一次執行會自動下載 Python 和需要的套件。
-
-### 用 pip 執行
-
-需要 Python 3.11 以上：
+熟悉命令列的人，裝好 [uv](https://docs.astral.sh/uv/) 後，在程式資料夾裡執行：
 
 ```bash
-python -m pip install -r requirements.txt
-python pdf135642.py
+uv run pdf135642.py
 ```
 
-macOS 上請把 `python` 換成 `python3`。
+第一次執行會自動下載 Python 和需要的套件。（也可以自己用 pip 安裝 `requirements.txt`，但需要先有 Python 3.11 以上，不建議初學者使用。）
 
 ### 下載後打不開
 
@@ -160,8 +143,9 @@ macOS 上請把 `python` 換成 `python3`。
 
 ## 常見問題
 
-- **找不到 uv 命令**：關閉命令視窗再重新打開。
-- **找不到 pdf135642.py**：命令視窗不在程式的資料夾裡，請先用 `cd` 切換到該資料夾。
+- **雙擊「安裝」檔後顯示安裝失敗**：檢查網路連線後再雙擊一次；還是不行，刪掉資料夾裡的 `.venv` 再試。
+- **雙擊後被系統擋下來**：見上方「下載後打不開」。
+- **（命令列）找不到 uv 命令**：關閉命令視窗再重新打開。
 - **「文件有密碼保護」**：請先移除 PDF 的密碼。
 
 ## 使用的套件

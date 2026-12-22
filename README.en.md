@@ -60,52 +60,37 @@ Use this to turn a printed (or scanned) 3-in-1 file back into one strip per page
 
 ## Installing and running
 
-### Install and run files (macOS / Windows)
+### Recommended: just double-click two files (macOS / Windows)
 
-Installing and running are two separate files: install once, then open the program with the run file each time. The run file never installs or downloads anything.
+**You do not need to install Python or type any commands.** The install file sets up Python and the required packages automatically, all inside the program's folder, without affecting anything else on your computer.
 
-| | Install (once) | Run (each time) |
+| | ① Install (once) | ② Run (each time) |
 |---|---|---|
-| macOS | `安裝_Mac.command` | `執行_Mac.command` |
-| Windows | `安裝_Windows.bat` | `執行_Windows.bat` |
+| macOS | `安裝_Mac.command` | **`執行_Mac.command`** |
+| Windows | `安裝_Windows.bat` | **`執行_Windows.bat`** |
 
-1. Install Python 3.11 or later from [python.org](https://www.python.org/downloads/). On Windows, tick "Add python.exe to PATH" during installation.
-2. Download this repository (see "If it won't open after downloading" below).
-3. Double-click the install file (安裝 = install). It creates `.venv` in the folder and downloads the packages, so it needs an internet connection and takes a few minutes. If everything is already installed, it just says so and installs nothing.
-4. Double-click the run file (執行 = run) to open the program. If nothing is installed yet, it only reminds you to install first. On macOS, keep the Terminal window open while you use the program.
+(安裝 = install, 執行 = run)
 
-To reinstall, delete the `.venv` folder and double-click the install file again.
+1. Download this repository and extract it (see "If it won't open after downloading" below).
+2. The first time: double-click the install file. It needs an internet connection and takes a few minutes; wait until it says installation is complete (安裝完成).
+3. Every time after that: **just double-click the run file** to open the program. On macOS, keep the Terminal window open while you use the program.
 
-### Run with uv (macOS / Windows)
+Notes:
 
-1. Install [uv](https://docs.astral.sh/uv/):
+- If everything is already installed, the install file just says so and installs nothing. The run file never installs or downloads anything; if nothing is installed yet, it reminds you to install first.
+- To reinstall, delete the `.venv` folder and double-click the install file again.
+- **Works in mainland China too**: if overseas sites cannot be reached, the install file automatically downloads from mirrors in China (Tsinghua, Aliyun, Nanjing University). No settings needed.
+- Behind the scenes the install file uses [uv](https://docs.astral.sh/uv/): if uv is not on your computer it is downloaded automatically, and uv then downloads Python and the packages.
 
-   macOS:
-   ```bash
-   curl -LsSf https://astral.sh/uv/install.sh | sh
-   ```
+### Advanced: run from the command line
 
-   Windows (PowerShell):
-   ```powershell
-   powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-   ```
-
-2. Download this repository and, in its folder, run:
-   ```bash
-   uv run pdf135642.py
-   ```
-   The first run downloads Python and the required packages.
-
-### Run with pip
-
-Requires Python 3.11 or later:
+If you are comfortable with the command line, install [uv](https://docs.astral.sh/uv/) and run this in the program's folder:
 
 ```bash
-python -m pip install -r requirements.txt
-python pdf135642.py
+uv run pdf135642.py
 ```
 
-On macOS, use `python3` instead of `python`.
+The first run downloads Python and the required packages. (You can also install `requirements.txt` with pip yourself, but that needs Python 3.11 or later already installed and is not recommended for beginners.)
 
 ### If it won't open after downloading
 
@@ -158,8 +143,9 @@ When printing a `135642` or `1342` result:
 
 ## Troubleshooting
 
-- **`uv` command not found**: close the terminal window and open it again.
-- **`pdf135642.py` not found**: the terminal is not in the program's folder; `cd` into it first.
+- **The install file says installation failed**: check your internet connection and double-click it again; if it still fails, delete the `.venv` folder and try again.
+- **The system blocks the file when you double-click it**: see "If it won't open after downloading" above.
+- **(Command line) `uv` command not found**: close the terminal window and open it again.
 - **"文件有密碼保護" (the file is password-protected)**: remove the PDF's password first.
 
 ## Built with
