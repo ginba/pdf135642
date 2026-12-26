@@ -90,7 +90,7 @@ If you are comfortable with the command line, install [uv](https://docs.astral.s
 uv run main.py
 ```
 
-The first run downloads Python and the required packages. (You can also install `requirements.txt` with pip yourself, but that needs Python 3.11 or later already installed and is not recommended for beginners.)
+The first run downloads Python and the required packages. (You can also install `requirements.txt` with pip yourself, but that needs Python 3.13 already installed and is not recommended for beginners.)
 
 ### If it won't open after downloading
 

@@ -132,7 +132,7 @@ Windows：
    Windows：powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 裝好後要關閉命令視窗再重新打開，才找得到 uv 命令。
 
-已經有 Python 3.11 以上的人，也可以用 pip：
+已經有 Python 3.13 的人，也可以用 pip：
    python -m pip install -r requirements.txt
    python main.py
 （macOS 上請把 python 換成 python3。）

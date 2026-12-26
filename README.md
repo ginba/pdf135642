@@ -92,7 +92,7 @@
 uv run main.py
 ```
 
-第一次執行會自動下載 Python 和需要的套件。（也可以自己用 pip 安裝 `requirements.txt`，但需要先有 Python 3.11 以上，不建議初學者使用。）
+第一次執行會自動下載 Python 和需要的套件。（也可以自己用 pip 安裝 `requirements.txt`，但需要先有 Python 3.13，不建議初學者使用。）
 
 ### 下載後打不開
 
