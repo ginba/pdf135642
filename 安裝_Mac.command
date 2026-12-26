@@ -1,10 +1,14 @@
 #!/bin/bash
-# PDF 拼版 135642：安裝（macOS）
+# 通用安裝腳本（macOS）：適用於任何「main.py + pyproject.toml」的 Python 程式
 # 只需要雙擊一次，不必自己安裝 Python。
 # 會自動準備 uv（Python 管理工具），再由 uv 在本資料夾建立 .venv，
-# 準備好 Python 和所需套件。需要網路。
+# 依 pyproject.toml（和 uv.lock）準備好 Python 和所需套件。需要網路。
 # 連不上國外網站（例如在中國大陸）時，會自動改用國內鏡像下載。
-# 已經安裝好的話，不會重複安裝。安裝好後，請用「執行_Mac.command」打開程式。
+# 已經安裝好的話，不會重複安裝；pyproject.toml 或 uv.lock 有更新時，會自動補裝。
+# 安裝好後，請用「執行_Mac.command」打開程式。
+#
+# 新專案用法：把本檔和「執行_Mac.command」放進專案資料夾，
+# 資料夾裡要有 main.py 和 pyproject.toml，不需要改本檔任何內容。
 cd "$(dirname "$0")"
 
 # 國內鏡像：套件和 uv 用清華、阿里雲的 PyPI 鏡像，Python 用南京大學的鏡像
@@ -18,8 +22,18 @@ finish() {
     exit "$1"
 }
 
+# 依賴指紋：pyproject.toml 和 uv.lock 的內容。內容變了，就代表要重新安裝。
+deps_hash() {
+    cat pyproject.toml uv.lock 2>/dev/null | shasum -a 256 | cut -d' ' -f1
+}
+
 installed() {
-    .venv/bin/python -c "import pymupdf, PyQt6" >/dev/null 2>&1
+    [ -x .venv/bin/python ] && [ -f .venv/.deps_hash ] &&
+        [ "$(cat .venv/.deps_hash)" = "$(deps_hash)" ]
+}
+
+mark_installed() {
+    [ -x .venv/bin/python ] && deps_hash > .venv/.deps_hash
 }
 
 done_ok() {
@@ -27,6 +41,11 @@ done_ok() {
     echo "安裝完成。請雙擊「執行_Mac.command」打開程式。"
     finish 0
 }
+
+if [ ! -f pyproject.toml ]; then
+    echo "這個資料夾裡找不到 pyproject.toml，無法安裝。"
+    finish 1
+fi
 
 if installed; then
     echo "已經安裝好了，不需要再安裝。"
@@ -52,7 +71,7 @@ install_official() {
     echo
     echo "正在準備 Python 和所需套件，第一次需要幾分鐘，請稍候……"
     # 只用 uv 自己下載的 Python，不受電腦上其他 Python 影響
-    "$uv" sync --python-preference only-managed && installed
+    "$uv" sync --python-preference only-managed && mark_installed
 }
 
 # ---------- 方法二：從國內鏡像下載 ----------
@@ -100,20 +119,21 @@ install_mirror() {
     local index
     for index in $PYPI_MIRRORS; do
         if UV_DEFAULT_INDEX="$index" UV_PYTHON_INSTALL_MIRROR="$PYTHON_MIRROR" \
-           .uv/uv sync --python-preference only-managed && installed; then
+           .uv/uv sync --python-preference only-managed && mark_installed; then
             return 0
         fi
     done
-    # 最後一招：Python 下載不到時，改用電腦上已經有的 Python 3.11 以上
+    # 最後一招：Python 下載不到時，改用電腦上已經有、符合版本要求的 Python
     echo
     echo "換一種方式再試一次：改用電腦上已有的 Python……"
     UV_DEFAULT_INDEX="${PYPI_MIRRORS%% *}" UV_PYTHON_INSTALL_MIRROR="$PYTHON_MIRROR" \
-        .uv/uv sync --python-preference managed && installed
+        .uv/uv sync --python-preference managed && mark_installed
 }
 
 # 連得上 Google 就用官方網站；連不上（例如在中國大陸）就直接用國內鏡像。
 # 官方網站下載失敗時，也會自動改用國內鏡像。
-if [ "$PDF135642_MIRROR" != "1" ] &&
+# 想強制用國內鏡像：在終端機執行  USE_MIRROR=1 ./安裝_Mac.command
+if [ "$USE_MIRROR" != "1" ] &&
    curl -s -o /dev/null --connect-timeout 5 --max-time 8 https://www.google.com; then
     install_official && done_ok
 fi

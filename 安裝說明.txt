@@ -44,7 +44,7 @@ PDF 拼版 135642　安裝與使用說明
 --------------
 請把以下文件放在同一個資料夾：
 
-  pdf135642.py        主程式
+  main.py             主程式
   pyproject.toml      套件設定
   uv.lock             套件版本記錄
   .python-version     指定 Python 版本（隱藏檔）
@@ -125,7 +125,7 @@ Windows：
 --------------------------------------------
 熟悉命令列的人，可以裝好 uv 後，在程式資料夾裡執行：
 
-   uv run pdf135642.py
+   uv run main.py
 
 安裝 uv：
    macOS：  curl -LsSf https://astral.sh/uv/install.sh | sh
@@ -134,5 +134,5 @@ Windows：
 
 已經有 Python 3.11 以上的人，也可以用 pip：
    python -m pip install -r requirements.txt
-   python pdf135642.py
+   python main.py
 （macOS 上請把 python 換成 python3。）
